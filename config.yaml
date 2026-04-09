@@ -1,0 +1,33 @@
+# ============================================================
+# Prediction Analysis Dashboard - Configuration
+# ============================================================
+# Edit these paths to point to your data and models.
+# Then run:  python -m streamlit run app.py
+
+# Where prediction results are stored (each subfolder = one dataset)
+results_dir: /dev3-datastore/arpit/LEF/Samsung/results
+
+# Python interpreter with torch, streamlit, etc.
+python_bin: /home/mayank.sharma/venv/bin/python
+
+# Path to the ecg_image_analysis repo (for running predict.py)
+ecg_repo: /home/arpit.gupta/ecg_image_analysis
+
+# LVEF model name (subfolder under ecg_repo/models/)
+model_name: lvef_multi_image_ssl_undersampling_fixed
+
+# YOLOv9 paths (for DEID cropping before prediction)
+yolov9_path: /home/arpit.gupta/yolov9_standalone
+yolo_weights: /home/arpit.gupta/best.pt
+
+# YOLO inference settings
+yolo_img_size: 1024
+yolo_conf_thres: 0.45
+yolo_iou_thres: 0.45
+ecg_layout_label: 1
+
+# LVEF classification threshold (Youden-J from validation)
+threshold: 0.2417
+
+# Streamlit server
+port: 8502
